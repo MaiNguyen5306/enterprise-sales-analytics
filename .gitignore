@@ -1,0 +1,34 @@
+# Local data and database exports
+/data/raw/*
+!/data/raw/.gitkeep
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.sql.dump
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.pgpass
+.pg_service.conf
+credentials*
+secrets*
+*.pem
+*.key
+
+# OS, editor and generated files
+.DS_Store
+._*
+.vscode/
+*.swp
+*.tmp
+*.temp
+*.log
+~$*
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
