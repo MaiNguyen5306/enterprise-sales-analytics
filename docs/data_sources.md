@@ -32,7 +32,7 @@ done
 (cd "$destination" && shasum -a 256 README.md install.sql data/*.csv)
 ```
 
-The upstream `install.sql` references the full conversion and its supporting tables. The local subset is sufficient for Day 1 inspection. Day 2 must decide how to load the subset and handle foreign keys to tables outside it. See [initial inventory](initial_data_inventory.md) and [data dictionary](data_dictionary.md).
+The upstream `install.sql` references the full conversion and its supporting tables. Use the [local setup guide](database_setup.md) to load the eight-table subset. The [local schema](database_schema.md) documents relationships to external tables. See [initial inventory](initial_data_inventory.md) and [data dictionary](data_dictionary.md).
 
 ## SHA-256 hashes
 

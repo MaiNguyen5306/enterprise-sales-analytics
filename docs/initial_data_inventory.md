@@ -21,6 +21,6 @@ The pinned tree contains `Person.csv` and `Store.csv`. Customer key presence sup
 - The observed order window leaves 2011 and 2014 partial. Validate month continuity before treating 2012 and 2013 as complete.
 - All 31,465 headers have status 5, documented as shipped. The observed line discount spans 0 to 0.40.
 - A preliminary match on ProductID and inclusive cost-date boundaries, with empty end dates treated as open-ended, found one cost row for 121,253 order lines and none for 64. No order line matched multiple cost periods in this check. Verify boundary conventions and quantify revenue coverage before publishing estimated profit.
-- There are 209 products with an empty subcategory field and 1,131 headers with an empty currency rate field. Currency basis remains open.
+- There are 209 products with an empty subcategory field and 17,489 headers with an empty currency rate field (corrected on Day 2). Currency basis remains open.
 - The import column counts include three fields dropped by upstream DDL after loading. See the [data dictionary](data_dictionary.md).
-- Primary key uniqueness, referential integrity and subtotal reconciliation are pending database setup and KPI validation.
+- Day 2 verified primary key uniqueness and in-scope referential integrity. Subtotal reconciliation remains pending. See the [import validation results](import_validation.md).
