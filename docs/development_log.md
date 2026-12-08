@@ -25,3 +25,26 @@ Understood why comparable reporting periods and consistent KPI definitions are n
 **Challenges** — The selected conversion has import-only columns and dependencies outside the retrieved subset. The source has partial years and unmatched historical costs. Currency treatment and the bundled snapshot's redistribution terms still need confirmation.
 
 **Next steps** — During Day 2, choose a PostgreSQL loading approach for the subset, map CSV positions to the target schema and validate row counts, keys and relationships. Review header and line grain and the distinction between standard and actual cost before setting up the database.
+
+## Day 2 — Relational database setup
+
+**Date** — December 7, 2026
+
+**Objective** — Create and validate a reproducible local PostgreSQL database for the eight-table analytical subset.
+
+**Completed tasks** — The project owner installed and configured PostgreSQL 17.12, connected DBeaver to the local database, and completed eight guided SQL exercises. The database setup used the existing installation to create `adventureworks_analytics` and load the eight source tables into `analytics` using client-side COPY. Documented the schema, setup, validation, and practice notes.
+
+**Technical learning**
+
+- Reviewed relational database structure, primary keys, and foreign keys.
+- Practiced SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, COUNT, INNER JOIN, and LEFT JOIN through eight guided exercises.
+- Practiced calculated columns directly in SQL. Resolved a syntax error by moving the line amount expression into the SELECT list.
+- Reviewed how table grain affects row counts and how a left join preserves customers without matching orders.
+
+**Key decisions** — Preserve source column values, keep both composite primary keys, implement in-scope foreign keys, and use transactional schema creation, import and validation. Keep source identifiers for external relationships.
+
+**Validation** — Verified source hashes, field counts and CSV format. The final load and standalone TCP validation each passed 61 checks. A protected repeat import rejected the populated target. At final review, all guided queries ran successfully and all 61 import checks passed again. The exercises returned 121,317 order lines, 31,465 distinct orders, 19,119 purchasing customers, and 701 customers without recorded orders.
+
+**Challenges** — The initial test found 17,489 blank currency-rate keys where Day 1 had reported 1,131. Confirmed the correct field position directly in the raw file, verified rollback, corrected the inventory and reran successfully. The cost match confirmed 64 lines without a historical standard cost.
+
+**Next steps** — Review the final validation and proposed commits. Begin exploratory SQL when Day 3 is assigned.
