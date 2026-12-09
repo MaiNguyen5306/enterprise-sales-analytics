@@ -2,7 +2,7 @@
 
 A portfolio case study that simulates an internal analytics assignment for Adventure Works Cycles, a fictional multinational manufacturing and retail company. The project uses historical sample transactions to support management decisions about sales trends, profitability, product mix, customer purchasing and territory growth.
 
-**Current status — Day 2 complete.** The local PostgreSQL database contains all eight source tables and passed all 61 import validation checks. The project owner connected through DBeaver and completed eight guided SQL exercises.
+**Current status — Day 3 complete.** The project owner completed eight guided SQL exercises in DBeaver. PostgreSQL verified the [exploratory results](docs/exploratory_analysis.md) and passed all 61 import checks.
 
 ## Technology stack
 
@@ -16,7 +16,7 @@ A portfolio case study that simulates an internal analytics assignment for Adven
 
 The project uses a pinned community PostgreSQL conversion of the AdventureWorks 2014 OLTP sample. Microsoft publishes the official AdventureWorks materials. See [data sources and retrieval](docs/data_sources.md) for attribution, reproducibility and licensing.
 
-The source is loaded into PostgreSQL, with table grains, keys and import checks documented in the [local setup guide](docs/database_setup.md), [schema reference](docs/database_schema.md), and [import results](docs/import_validation.md). The planned workflow continues with SQL exploration, KPI reconciliation, an Excel management report, a Tableau dashboard and a written management brief. The [business requirements](docs/business_requirements.md) capture the five questions driving those deliverables.
+The source is loaded into PostgreSQL, with table grains, keys and import checks documented in the [local setup guide](docs/database_setup.md), [schema reference](docs/database_schema.md), and [import results](docs/import_validation.md). The planned workflow continues with KPI reconciliation, an Excel management report, a Tableau dashboard and a written management brief. The [business requirements](docs/business_requirements.md) capture the five questions driving those deliverables.
 
 ## Repository structure
 
@@ -24,7 +24,7 @@ The source is loaded into PostgreSQL, with table grains, keys and import checks 
 | --- | --- |
 | `data/raw/` | Local source files preserved byte-for-byte and excluded from Git |
 | `data/processed/` | Prepared data for reporting |
-| `sql/` | Schema, atomic import and validation |
+| `sql/` | Schema, atomic import, validation and exploratory SQL |
 | `sql/practice/` | Guided SQL exercises and queries |
 | `database/` | Reserved for supporting database assets |
 | `excel/`, `dashboard/` | Excel and Tableau deliverables |

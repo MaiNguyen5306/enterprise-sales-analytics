@@ -48,3 +48,21 @@ Understood why comparable reporting periods and consistent KPI definitions are n
 **Challenges** — The initial test found 17,489 blank currency-rate keys where Day 1 had reported 1,131. Confirmed the correct field position directly in the raw file, verified rollback, corrected the inventory and reran successfully. The cost match confirmed 64 lines without a historical standard cost.
 
 **Next steps** — Review the final validation and proposed commits. Begin exploratory SQL when Day 3 is assigned.
+
+## Day 3 — Exploratory SQL analysis
+
+**Date** — December 8, 2026
+
+**Objective** — Explore sales volume and preliminary merchandise sales by date, product, territory and customer.
+
+**Completed tasks** — The project owner completed eight guided SQL exercises in DBeaver and saved the queries. Reviewed and ran the saved queries in PostgreSQL. Added read-only exploratory summaries and documented verified results and coverage limits.
+
+**Technical learning** — The project owner practiced aggregation, merchandise sales calculations, GROUP BY, multi-table JOINs, DATE_TRUNC, HAVING, CASE WHEN, CTEs and window functions through guided practice.
+
+**Key decisions** — Use discounted merchandise amounts at line grain, order date for time buckets, and order territory for geography. Keep purchase frequency separate from account type. Kept the category partition in the final ranking query. Removing it was an intentional guided variation for overall ranking.
+
+**Validation** — The guided and exploratory SQL ran in read-only PostgreSQL transactions. All 61 import checks passed again at final review. Product, category, month, quarter, territory and account type reconciled to 274,914 units and the same unrounded preliminary sales total. Frequency segments reconciled to 19,119 purchasing accounts, with 701 accounts without orders.
+
+**Challenges** — Partial calendar years and unresolved currency treatment limit sales comparisons. Omitted aggregated CSV exports because redistribution terms for the bundled snapshot remain unresolved.
+
+**Next steps** — Reconcile line sales to order subtotals and validate KPI definitions when Day 4 is assigned.
