@@ -1,47 +1,54 @@
 # Enterprise Sales & Performance Analytics
 
-A portfolio case study that simulates an internal analytics assignment for Adventure Works Cycles, a fictional multinational manufacturing and retail company. The project uses historical sample transactions to support management decisions about sales trends, profitability, product mix, customer purchasing and territory growth.
+A portfolio case study examining historical sales and estimated profitability for Adventure Works Cycles, a fictional multinational manufacturer and retailer. The analysis uses the AdventureWorks 2014 OLTP sample from May 2011 through June 2014.
 
-**Current status — Day 3 complete.** The project owner completed eight guided SQL exercises in DBeaver. PostgreSQL verified the [exploratory results](docs/exploratory_analysis.md) and passed all 61 import checks.
+## Business objectives
 
-## Technology stack
+- Track sales and order volume over comparable periods.
+- Compare product, category and territory performance.
+- Describe customer purchase frequency and estimate profitability where historical standard costs are available.
 
-- PostgreSQL for relational modeling and SQL analysis
-- Microsoft Excel for management reporting
-- Tableau for interactive business intelligence
-- Python only when lightweight data preparation is needed
-- Git and GitHub for version control and Markdown for documentation
+## Technical architecture
 
-## Data and workflow
+PostgreSQL stores eight source tables and exposes reporting views built from one row per shipped order line. SQL reconciles merchandise sales to source order subtotals and matches historical standard costs by product and effective date. Python independently checks key metrics with decimal arithmetic and prepares aggregate CSVs. Bash runs validation before local export.
 
-The project uses a pinned community PostgreSQL conversion of the AdventureWorks 2014 OLTP sample. Microsoft publishes the official AdventureWorks materials. See [data sources and retrieval](docs/data_sources.md) for attribution, reproducibility and licensing.
+**Implemented** — PostgreSQL, SQL, Python, Bash and a local reporting workflow.
 
-The source is loaded into PostgreSQL, with table grains, keys and import checks documented in the [local setup guide](docs/database_setup.md), [schema reference](docs/database_schema.md), and [import results](docs/import_validation.md). The planned workflow continues with KPI reconciliation, an Excel management report, a Tableau dashboard and a written management brief. The [business requirements](docs/business_requirements.md) capture the five questions driving those deliverables.
+**Planned deliverables** — Excel management workbook and Tableau dashboard.
 
-## Repository structure
+## Key results
 
-| Path | Purpose |
+| Metric | Verified value |
+| --- | ---: |
+| Orders | 31,465 |
+| Units sold | 274,914 |
+| Purchasing accounts | 19,119 |
+| Net merchandise sales | 109,846,381.40 |
+| Average order value | 3,491.07 |
+| Estimated standard COGS | 97,257,907.95 |
+| Estimated gross margin on cost-covered sales | 11.43% |
+
+Amounts use source monetary units. Gross margin is a standard-cost estimate conditional on currency compatibility.
+
+- Bikes led category net sales and estimated gross profit. Accessories had the highest estimated gross margin.
+- Southwest led territory net sales, while Central had the highest average order value.
+- Net merchandise sales increased 30.12% from calendar year 2012 to 2013. Comparing January–June with the same prior-year window, sales increased 8.39% in 2013 and 7.40% in 2014. [Exploratory findings](docs/exploratory_analysis.md) · [KPI evidence](docs/kpi_validation.md)
+
+## Data quality and limitations
+
+All 61 import checks, 20 SQL KPI checks and 19 independent Python comparisons passed. The largest order-level subtotal difference was 0.00005 source monetary units. Historical standard costs match 99.95% of lines and 99.97% of net merchandise sales.
+
+The extract has partial calendar years. Historical costs are estimates, and the source does not establish a confirmed consolidated currency or actual accounting profit. Raw files and generated reports stay local because redistribution terms for the bundled snapshot remain unresolved. [Source provenance](docs/data_sources.md)
+
+## Reproduce the workflow
+
+1. Retrieve the pinned data and load the eight tables into PostgreSQL. [Source retrieval](docs/data_sources.md) · [Database setup](docs/database_setup.md)
+2. Create the Python environment from `requirements.txt` and install the reporting views. [Reporting workflow](docs/reporting_workflow.md)
+3. Run `bash scripts/refresh_reports.sh` to validate and generate eight local aggregate CSVs and a manifest.
+
+| Path | Contents |
 | --- | --- |
-| `data/raw/` | Local source files preserved byte-for-byte and excluded from Git |
-| `data/processed/` | Prepared data for reporting |
-| `sql/` | Schema, atomic import, validation and exploratory SQL |
-| `sql/practice/` | Guided SQL exercises and queries |
-| `database/` | Reserved for supporting database assets |
-| `excel/`, `dashboard/` | Excel and Tableau deliverables |
-| `reports/` | Business insights and recommendations |
-| `scripts/`, `tests/` | Lightweight support scripts and validation |
-| `docs/` | Requirements, provenance, dictionary, inventory, KPI definitions and development log |
-| `AGENTS.md`, `.gitignore` | Project working instructions and Git exclusions |
-
-## Eight-day development roadmap
-
-| Day | Milestone |
-| --- | --- |
-| 1 | Project initialization and business requirements |
-| 2 | Relational database setup |
-| 3 | Exploratory SQL analysis |
-| 4 | KPI calculations and validation |
-| 5 | Excel management reporting |
-| 6 | Tableau dashboard |
-| 7 | Business insights and recommendations |
-| 8 | Final audit and portfolio publication |
+| `sql/` | Schema, import, exploration, reporting views and validation |
+| `src/`, `scripts/` | Python cross-validation and export, plus Bash refresh |
+| `docs/` | Business questions, provenance, schema, KPI definitions and validation |
+| `data/raw/`, `data/processed/` | Local source files and reporting batches |

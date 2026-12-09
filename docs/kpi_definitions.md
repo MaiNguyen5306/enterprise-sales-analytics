@@ -2,7 +2,7 @@
 
 ## Shared reporting rules
 
-Use calendar periods based on `Sales.SalesOrderHeader.OrderDate`. The proposed eligible population is shipped orders (status 5), which comprises all headers observed on Day 1. Carry order, customer and territory keys from the header and retain unknown dimension buckets. Use order territory for geography. Validate the monetary basis and the meaning of `CurrencyRateID` before publishing cross-territory totals or applying any conversion.
+Use calendar periods based on `Sales.SalesOrderHeader.OrderDate`. Reporting includes shipped orders (status 5), which comprise all orders in the pinned snapshot. Carry order, customer and territory keys from the header and retain unknown dimension buckets. Use order territory for geography. Use source monetary units. Currency conversion and confirmed consolidated USD amounts remain out of scope pending stronger evidence. See [currency and reconciliation evidence](kpi_validation.md).
 
 Join headers to detail on `SalesOrderID`. The resulting grain is one row per `(SalesOrderID, SalesOrderDetailID)` before optional dimensions. Reconcile line revenue to `SubTotal` after aggregating lines to order grain. For header-level tax, freight, amounts due or subtotals, sum the header table once per order or use one joined row per order. Verify join cardinality and avoid summing repeated header amounts or deduplicating equal dollar values across different orders.
 
@@ -18,7 +18,7 @@ Join headers to detail on `SalesOrderID`. The resulting grain is one row per `(S
 - **Definition and interpretation** — Estimated production cost of the merchandise sold based on the historical standard cost effective on the order date.
 - **Formula and grain** — At order-line grain, `OrderQty × effective StandardCost`. Sum matched lines and disclose matched line and revenue coverage.
 - **Required fields** — Detail `ProductID`, `OrderQty` and `SalesOrderID`. Header `OrderDate`. Cost history `ProductID`, `StartDate`, `EndDate` and `StandardCost`.
-- **Edge cases and validation** — Start with inclusive effective dates and null ends as open-ended, subject to boundary validation. Require one match per line. Track uncovered or ambiguous lines, flag unexpected zero or negative costs, and reconcile counts before and after the join. Actual historical COGS is unavailable. Current `Product.StandardCost` is ineligible as a historical substitute.
+- **Edge cases and validation** — Match effective dates inclusively and treat NULL ends as open-ended. Require one match per line. Track uncovered or ambiguous lines, flag unexpected zero or negative costs, and reconcile counts before and after the join. Actual historical COGS is unavailable. Current `Product.StandardCost` is ineligible as a historical substitute.
 
 ## Gross profit — standard-cost estimate
 
@@ -53,7 +53,7 @@ Join headers to detail on `SalesOrderID`. The resulting grain is one row per `(S
 - **Definition and interpretation** — Merchandise units on eligible order lines. Measures volume and can include mixed product types at higher aggregation levels.
 - **Formula and grain** — Sum `OrderQty` once per eligible line.
 - **Required fields** — Detail `OrderQty`, `SalesOrderID` and `SalesOrderDetailID`. Header dates and eligibility.
-- **Edge cases and validation** — Use zero for an empty eligible population. Investigate missing or nonpositive quantities and any returns outside the extract. Reconcile total quantities before and after joins.
+- **Edge cases and validation** — An absent calendar period displays blank metrics and an incomplete flag. Investigate missing or nonpositive quantities and any returns outside the extract. Reconcile total quantities before and after joins.
 
 ## Year-over-year revenue growth
 
@@ -61,3 +61,17 @@ Join headers to detail on `SalesOrderID`. The resulting grain is one row per `(S
 - **Formula and grain** — `(Current period net sales − prior comparable period net sales) ÷ prior comparable period net sales × 100`, calculated for the same slice and period boundaries one year apart.
 - **Required fields** — Net sales inputs and header `OrderDate`.
 - **Edge cases and validation** — A missing comparison, zero prior revenue or incomplete unmatched period yields unavailable. Treat 2011 and 2014 as partial. Compare only equivalent covered dates when reporting partial-year growth and label the window. Verify month coverage, identical filters and both underlying totals before calculating growth.
+
+## Additional reporting metrics
+
+| Metric | Formula and reporting grain |
+| --- | --- |
+| Gross merchandise sales | Sum `order_qty × unit_price` over eligible lines. |
+| Line discounts | Sum `order_qty × unit_price × unit_price_discount` over eligible lines. Subtract this from gross merchandise sales to obtain net merchandise sales. |
+| Purchasing accounts | Count distinct `customer_id` on eligible lines in the reporting slice. The frequency view starts with every customer and includes a no-order segment. |
+| Average units per order | Units divided by distinct orders in the same slice, or NULL with zero orders. |
+| Cost-covered net sales | Sum net sales on lines with exactly one historical cost match. Unmatched and ambiguous lines remain outside estimated profitability. |
+| Cost coverage by lines and sales | Divide uniquely matched lines by all eligible lines, or covered net sales by total net sales. Multiply each ratio by 100. A zero denominator yields NULL. |
+| Sales contribution | Net merchandise sales in a slice divided by overall net merchandise sales, multiplied by 100. A zero denominator yields NULL. |
+
+The reporting layer stores unrounded numeric components. Recalculate ratios from components at the intended grain and format only for presentation. Distinct orders and customers may appear in multiple buckets. See the [view and export grains](reporting_workflow.md).

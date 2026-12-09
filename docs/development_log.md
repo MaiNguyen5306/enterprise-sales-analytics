@@ -66,3 +66,23 @@ Understood why comparable reporting periods and consistent KPI definitions are n
 **Challenges** — Partial calendar years and unresolved currency treatment limit sales comparisons. Omitted aggregated CSV exports because redistribution terms for the bundled snapshot remain unresolved.
 
 **Next steps** — Reconcile line sales to order subtotals and validate KPI definitions when Day 4 is assigned.
+
+## Day 4 — KPI validation and reporting automation
+
+**Date** — December 9, 2026
+
+**Objective** — Validate sales and estimated profitability, document currency evidence, and automate reproducible local reporting.
+
+**Completed tasks** — Reviewed the project owner's eight completed guided SQL exercises. Confirmed the practice view already existed and ran the exercises inside a transaction that rolled back. Added source reconciliation, reporting views, SQL checks, independent Python validation, and a Bash refresh. Generated eight local aggregate datasets and a manifest.
+
+**Technical learning** — Guided practice covered subtotal reconciliation, average order value, historical cost matching and coverage, estimated profitability, comparable-period growth, and view creation. The January–June comparison and practice-only view are deliberate exercise variants.
+
+**Key decisions** — Apply the half-storage-increment subtotal tolerance, use one line per reporting record, preserve missing cost as NULL, and label amounts in source monetary units pending currency confirmation. Use exact period matching and expose additive ratio components.
+
+**Validation** — Rechecked 11 source hashes. All 61 import checks, 20 KPI checks and 19 independent Python comparisons passed. The refresh ran successfully on macOS. The reported territory average order value leader was corrected from Canada to Central based on the SQL results.
+
+**Final refresh audit** — The project owner reported that the original command paused at the PostgreSQL pager and completed a manual run with `PSQL_PAGER=cat`, producing eight local reports. Added `-P pager=off` to every `psql` call in the refresh script. Verified the standard command in a terminal without keyboard input or pager overrides. All 100 checks and comparisons passed again, and the new batch contained eight reports and a manifest.
+
+**Challenges** — 64 lines have no effective standard cost. Currency-rate links and source functions do not establish the monetary denomination of stored sales and costs. Partial periods limit calendar-year comparisons.
+
+**Next steps** — Review the reconciliation and local report batch. Begin Excel management reporting when Day 5 is assigned.
