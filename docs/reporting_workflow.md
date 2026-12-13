@@ -45,3 +45,7 @@ Each successful run publishes one new timestamped, local batch under `data/proce
 Reports contain aggregate data only. Dates use ISO format, numeric decimals are written without float conversion, and missing values are blank. Monthly and quarterly charts should use `report_period`, including gaps, and disclose `is_complete`. Import monetary columns using source-unit formatting. Use the additive sales, covered-sales, estimated COGS and profit fields to recalculate weighted profitability. Orders and purchasing-account counts can overlap across product, category and time slices. Recompute distinct counts at the requested grain rather than summing overlapping buckets.
 
 If view validation fails, check that the reporting views were installed in the configured database and inspect failing check names. A CSV batch appears only after validation and export finish. [Validation evidence](kpi_validation.md) · [Metric definitions](kpi_definitions.md)
+
+## Excel management workbook
+
+After a successful CSV refresh, run `.venv/bin/python -m src.generate_excel_report` and `.venv/bin/python -m src.validate_excel_report`. This separate step uses OpenPyXL and needs no connection to Microsoft Excel. The workbook is written inside the latest batch by default and is ignored by Git. Open it in desktop Excel for recalculation and manual sign-off. The Day 5 final audit verified all 39 Excel reconciliation formulas on a temporary copy and preserved the reviewed workbook. [Excel workflow and review checklist](excel_reporting.md)

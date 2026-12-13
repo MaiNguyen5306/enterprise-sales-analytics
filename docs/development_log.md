@@ -86,3 +86,23 @@ Understood why comparable reporting periods and consistent KPI definitions are n
 **Challenges** — 64 lines have no effective standard cost. Currency-rate links and source functions do not establish the monetary denomination of stored sales and costs. Partial periods limit calendar-year comparisons.
 
 **Next steps** — Review the reconciliation and local report batch. Begin Excel management reporting when Day 5 is assigned.
+
+## Day 5 — Excel management reporting and automation
+
+**Date** — December 12, 2026 (Pacific time)
+
+**Objective** — Create a reproducible Excel management workbook from the validated Day 4 aggregate exports.
+
+**Completed tasks** — Codex assisted with the Python workbook generator, source reconciliation and workbook validator. Generated an executive dashboard, five management reports and eight supporting data sheets. Added a territory dropdown, formula-based reconciliation and Pending manual reviewer fields. Documented generation and manual QA.
+
+**Key decisions** — Retain source monetary units and covered-sales estimates. Normalize export percent points to Excel fractions. Keep the workbook local, and keep Excel generation separate from the CSV-only refresh.
+
+**Validation** — Confirmed local main matched GitHub and reran all 100 reporting checks. Workbook generation and validation passed on macOS, with 3,445 source comparisons, 14 sheets, 17 tables, 742 formulas, 15 charts and 39 Pending reviewer rows. An incomplete batch left existing output untouched, and the validator rejected a broken formula reference.
+
+**Manual financial review** — The project owner confirmed that the executive dashboard, financial KPIs, all 39 reconciliation checks, and visual presentation were satisfactory in Excel. Recorded Pass for the 39 reviewer statuses in the existing local workbook. The automation still initializes new workbooks with Pending reviewer statuses.
+
+**Final audit** — Reran all 100 upstream checks and 3,445 workbook source comparisons. Microsoft Excel recalculated a temporary copy and returned PASS for all 39 automated checks. Programmatically setting the territory cell returned the expected metrics for Central and Canada. Confirmed the reviewed original was unchanged and a fresh generation still initialized all 39 reviewer rows to Pending.
+
+**Challenges** — The saved workbook had no populated formula caches at the time of the status edit. The edit preserved the existing formulas and cache state. Manual dropdown interaction and other unreported functional checks remain unconfirmed. Currency compatibility and source redistribution remain unresolved.
+
+**Next steps** — Complete the remaining functional QA before publication decisions.
