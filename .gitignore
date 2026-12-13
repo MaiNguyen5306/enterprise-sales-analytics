@@ -35,3 +35,6 @@ __pycache__/
 
 # Local reporting batches and manifests
 /data/processed/reporting/
+
+# Data-filled Excel reports
+*.xlsx
