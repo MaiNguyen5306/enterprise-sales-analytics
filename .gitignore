@@ -38,3 +38,12 @@ __pycache__/
 
 # Data-filled Excel reports
 *.xlsx
+
+# Only the reviewed aggregate report figures are eligible for Git
+/figures/*
+!/figures/01_executive_overview.png
+!/figures/02_sales_trends.png
+!/figures/03_category_sales.png
+!/figures/04_territory_performance.png
+!/figures/05_customer_frequency.png
+!/figures/06_estimated_profitability.png
