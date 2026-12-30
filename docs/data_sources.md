@@ -3,12 +3,18 @@
 | Source | Role |
 | --- | --- |
 | [Microsoft AdventureWorks](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works) | Official SQL Server sample and project context |
-| [Pinned postgresDBSamples conversion](https://github.com/morenoh149/postgresDBSamples/tree/2bdc9539762092912655e1b82b7433d3151389dc/adventureworks) | PostgreSQL DDL and converted CSVs used in this case study |
+| [Pinned postgresDBSamples conversion](https://github.com/morenoh149/postgresDBSamples/tree/2bdc9539762092912655e1b82b7433d3151389dc/adventureworks) | PostgreSQL DDL and converted CSVs used for the analysis |
 | [Lorin Thwaits's conversion](https://github.com/lorint/AdventureWorks-for-Postgres) | Conversion credited by the selected source |
 
 The preferred source contained all eight scoped tables. Retrieved on **December 6, 2026** (Pacific time) at commit `2bdc9539762092912655e1b82b7433d3151389dc`. The conversion script identifies AdventureWorks 2014 OLTP as its input, and the bundled `AWBuildVersion.csv` reports database build `12.0.1800`. The commit identifies the exact converted snapshot.
 
 Microsoft's official sample-code repository carries an [MIT license](https://github.com/microsoft/sql-server-samples/blob/master/license.txt). The [credited conversion repository](https://github.com/lorint/AdventureWorks-for-Postgres/blob/master/LICENSE) also carries an MIT license. The pinned postgresDBSamples tree has licenses for other samples and no repository-wide or AdventureWorks-specific license file. The redistribution terms for this bundled snapshot therefore remain unverified. Keep the retrieved files local and preserve upstream attribution and license notices when applicable.
+
+## Aggregate figure publication scope
+
+The six README PNGs are original plots of computed totals, percentages and comparisons from the fictitious AdventureWorks sample. They display short dimension labels such as territory and category names. The plots contain no copied source artwork, individual records, customer identifiers, source CSV content as a table, or embedded workbooks. The U.S. copyright distinction between underlying information and a source's original selection or arrangement supports preparing these independently composed aggregate charts for publication. [U.S. Supreme Court opinion in Feist](https://supreme.justia.com/cases/federal/us/499/340/) · [U.S. Copyright Office Circular 33](https://www.copyright.gov/circs/circ33.pdf)
+
+Attribute Microsoft AdventureWorks 2014 OLTP as the original sample and the pinned postgresDBSamples conversion, credited to Lorin Thwaits, as the analytical input. The two MIT notices establish the terms of their respective upstream repositories. The conversion archive's redistribution terms remain unverified. The project limits data-derived image publication to the six aggregate README figures. The raw snapshot, generated CSVs, workbook screenshots, and data-filled Excel and Tableau artifacts stay local. [Microsoft sample license](https://github.com/microsoft/sql-server-samples/blob/master/license.txt) · [Lorin Thwaits conversion license](https://github.com/lorint/AdventureWorks-for-Postgres/blob/master/LICENSE) · [Pinned conversion](https://github.com/morenoh149/postgresDBSamples/tree/2bdc9539762092912655e1b82b7433d3151389dc/adventureworks)
 
 ## Retrieve the same files
 

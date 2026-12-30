@@ -106,3 +106,11 @@ Understood why comparable reporting periods and consistent KPI definitions are n
 **Challenges** — The saved workbook had no populated formula caches at the time of the status edit. The edit preserved the existing formulas and cache state. Manual dropdown interaction and other unreported functional checks remain unconfirmed. Currency compatibility and source redistribution remain unresolved.
 
 **Next steps** — Complete the remaining functional QA before publication decisions.
+
+## Sales report publication preparation
+
+**Date** — December 30, 2026 (Pacific time)
+
+Reframed the README around verified sales findings and proposed management actions. Added six reproducible aggregate charts and documented the scope for their publication. PostgreSQL confirmed the 99.09% June 2014 sales decline and orders on all 30 days. The cause remains unverified.
+
+The reporting refresh passed 100 upstream checks, and chart generation passed 3,445 source comparisons. A repeat render reproduced the PNG hashes. Raw data, generated CSVs, workbook screenshots, and data-filled workbooks remain local.
